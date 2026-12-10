@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public Exlgram messenger profile without PII",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name shown in chats" },
+        "username": { "type": "string", "description": "Telegram-style @username handle" },
+        "bio": { "type": "string", "description": "User bio status" },
+        "photoUrl": { "type": "string", "description": "Avatar photo URL" },
+        "avatarBase64": { "type": "string", "description": "Compressed JPEG base64 avatar" },
+        "emojiStatus": { "type": "string", "description": "Short emoji status next to display name" },
+        "online": { "type": "boolean", "description": "Online presence flag" },
+        "premiumActive": { "type": "boolean", "description": "Exl premium status" },
+        "premiumBadge": { "type": "string", "description": "Exl premium emblem key" },
+        "roleBadge": { "type": "string", "enum": ["user", "admin", "dev"] },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "username", "online", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private user account PII and Google Material 3 blurred appearance preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "dynamicColor": { "type": "boolean" },
+        "compactBubbles": { "type": "boolean" },
+        "compactMode": { "type": "boolean" },
+        "motionEffects": { "type": "boolean" },
+        "chatWallpaper": { "type": "string" },
+        "blurLevel": { "type": "string", "enum": ["soft", "medium", "vivid"] },
+        "showLastSeen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "themeMode", "dynamicColor", "compactBubbles", "chatWallpaper", "showLastSeen", "createdAt", "updatedAt"]
+    },
+    "PremiumWallet": {
+      "title": "PremiumWallet",
+      "description": "Passcode-protected Exl premium currency wallet and perks",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "exlBalance": { "type": "integer" },
+        "vaultUnlocked": { "type": "boolean" },
+        "activePlan": { "type": "string", "enum": ["free", "exl_premium"] },
+        "activeBadge": { "type": "string" },
+        "unlockedPerks": { "type": "array" },
+        "lastClaimedGiftId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "exlBalance", "vaultUnlocked", "activePlan", "activeBadge", "unlockedPerks", "createdAt", "updatedAt"]
+    },
+    "PremiumTransaction": {
+      "title": "PremiumTransaction",
+      "description": "Ledger entry for Exl premium currency movements",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "integer" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "description", "createdAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Verified platform administrator or developer entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "dev"] },
+        "email": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "grantedBy", "createdAt"]
+    },
+    "PublicHandle": {
+      "title": "PublicHandle",
+      "description": "Username handle directory entry for @username lookup and user discovery",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "emojiStatus": { "type": "string" },
+        "discoverable": { "type": "boolean" },
+        "premiumActive": { "type": "boolean" },
+        "roleBadge": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "discoverable", "createdAt", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "User's saved messenger contact",
+      "type": "object",
+      "properties": {
+        "contactUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactUid", "displayName", "username", "createdAt", "updatedAt"]
+    },
+    "ChatFolder": {
+      "title": "ChatFolder",
+      "description": "Telegram-style custom chat folder tab",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "includedTypes": { "type": "array" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "iconKey", "includedTypes", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "ChatPref": {
+      "title": "ChatPref",
+      "description": "Per-user pin, mute, archive, and read state for a chat",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "lastReadAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "pinned", "muted", "archived", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Chat, Saved Messages, Group, or Broadcast Channel",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "type": { "type": "string", "enum": ["saved", "direct", "group", "channel"] },
+        "visibility": { "type": "string", "enum": ["private", "public"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "memberPhotos": { "type": "object" },
+        "memberCount": { "type": "integer" },
+        "boostCount": { "type": "integer" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageSenderName": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "pinnedMessageSender": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "visibility", "title", "memberUids", "adminUids", "memberCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Rich message inside a chat, group, channel, or Saved Messages",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhotoUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["private", "public"] },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["text", "image", "poll", "gift"] },
+        "text": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "giftId": { "type": "string" },
+        "giftAmount": { "type": "integer" },
+        "silent": { "type": "boolean" },
+        "replyToMessageId": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "forwardedFromName": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollVotes": { "type": "object" },
+        "reactions": { "type": "object" },
+        "readByUids": { "type": "array" },
+        "edited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "senderName", "visibility", "memberUids", "messageType", "text", "reactions", "readByUids", "edited", "createdAt", "updatedAt"]
+    },
+    "UserStory": {
+      "title": "UserStory",
+      "description": "24-hour status story with gradient or photo, views, and emoji reactions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "caption": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "accentColor": { "type": "string", "enum": ["blue", "red", "yellow", "green", "violet"] },
+        "viewedByUids": { "type": "array" },
+        "reactions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorUsername", "caption", "accentColor", "viewedByUids", "reactions", "createdAt"]
+    },
+    "ExlGift": {
+      "title": "ExlGift",
+      "description": "Claimable Exl premium currency gift sent inside a chat",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "amount": { "type": "integer" },
+        "note": { "type": "string" },
+        "claimed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "claimedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderUid", "senderName", "recipientUid", "memberUids", "amount", "claimed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Verified platform admins and developer accounts"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public messenger profiles"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Private user settings, PII, and Exl premium wallet"
+    },
+    "/users/{userId}/premium_txs/{txId}": {
+      "schema": { "$ref": "#/entities/PremiumTransaction" },
+      "description": "Exl premium currency ledger"
+    },
+    "/users/{userId}/contacts/{contactUid}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "User saved contacts"
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/ChatFolder" },
+      "description": "Custom Telegram-style chat folders"
+    },
+    "/users/{userId}/chat_prefs/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatPref" },
+      "description": "Per-user chat pin, mute, archive, and read timestamps"
+    },
+    "/handles/{handleId}": {
+      "schema": { "$ref": "#/entities/PublicHandle" },
+      "description": "Username handles for @username discovery"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Direct chats, Saved Messages, Groups, and Channels"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages inside chats"
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/UserStory" },
+      "description": "24-hour user status stories"
+    },
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/ExlGift" },
+      "description": "Claimable Exl premium gifts sent in chats"
+    }
+  }
+}

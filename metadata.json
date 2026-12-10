@@ -1,0 +1,6 @@
+{
+  "name": "Exlgram Google",
+  "description": "Полнофункциональный мессенджер в стиле Google Material Design 3 с облачной базой данных Firestore, чатами, группами, каналами, избранным и профилями.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
